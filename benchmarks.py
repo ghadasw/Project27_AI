@@ -1,9 +1,7 @@
 import numpy as np
 
 
-# ==========================================
-# 1. Functions & Bounds
-# ==========================================
+
 def sphere(x):
     return float(np.sum(x ** 2))
 

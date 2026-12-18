@@ -4,9 +4,7 @@ from benchmarks import BENCHMARKS
 from experiments import run_experiments, format_summary_table, save_and_show_plots
 
 
-# ==========================================
-# 5. Simple GUI for Inputs & Outputs
-# ==========================================
+
 def launch_gui():
     root = tk.Tk()
     root.title("GA vs. MA Benchmark Optimizer (Project 27)")

@@ -5,9 +5,7 @@ from benchmarks import BENCHMARKS
 from algorithms import run_single_algorithm
 
 
-# ==========================================
-# 4. Experiment Runner, Table & Plots
-# ==========================================
+
 def run_experiments(
     selected_functions=None,
     n_runs=15,

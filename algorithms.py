@@ -3,9 +3,7 @@ import numpy as np
 from benchmarks import clip_to_bounds
 
 
-# ==========================================
-# 2. Evolutionary & Memetic Operators
-# ==========================================
+
 def tournament_selection(pop, fitness, k=3, rng=None):
     if rng is None:
         rng = np.random.default_rng()
@@ -54,9 +52,7 @@ def local_search(ind, func, low, high, step_ratio=0.01, steps=8, rng=None):
     return best_sol, best_val
 
 
-# ==========================================
-# 3. GA & MA Single Run
-# ==========================================
+
 def run_single_algorithm(
     func,
     bounds,
@@ -76,7 +72,7 @@ def run_single_algorithm(
     low, high = bounds
     start_time = time.perf_counter()
 
-    # 1. Initialization
+
     pop = rng.uniform(low, high, size=(pop_size, dim))
     fitness = np.array([func(ind) for ind in pop])
 
@@ -87,11 +83,11 @@ def run_single_algorithm(
     history = [best_overall_val]
 
     for gen in range(1, generations + 1):
-        # 2. Elitism
+
         elite_indices = np.argsort(fitness)[:elitism]
         next_pop = [pop[i].copy() for i in elite_indices]
 
-        # 3. Selection, Crossover & Mutation
+
         while len(next_pop) < pop_size:
             p1 = tournament_selection(pop, fitness, k=3, rng=rng)
             p2 = tournament_selection(pop, fitness, k=3, rng=rng)
@@ -110,7 +106,7 @@ def run_single_algorithm(
 
         pop = np.array(next_pop[:pop_size])
 
-        # 4. Local Search (only in MA)
+
         if use_local_search:
             temp_fitness = np.array([func(ind) for ind in pop])
             top_indices = np.argsort(temp_fitness)[:ls_top_k]
